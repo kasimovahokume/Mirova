@@ -36,3 +36,43 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Mirova project rules
+
+### Scope
+- UI/design only: no backend, database, auth logic or API calls. Mock data + in-memory React state.
+
+### Stack
+- Next.js App Router, TypeScript strict, Tailwind, shadcn/ui.
+- Allowed extras: lucide-react, next-themes, sonner, @dnd-kit/core + @dnd-kit/sortable (board only), tw-animate-css, date-fns (individual imports only).
+- NOT allowed: chart libraries, framer-motion, react-hook-form, zod, moment, lodash, other UI kits. Charts are hand-made SVG/CSS.
+
+### Structure
+- `app` (routing only, ~10 line files) -> `views` -> `features` -> `shared`.
+- Imports go one way only. Features never import other features. `shared` never imports `features`.
+- Use the `@/` alias. Barrels (`index.ts`) only at view/feature level; shadcn imported by direct path.
+
+### Components
+- One component per file, PascalCase, max ~150 lines, typed props, no `any`.
+- Repeated UI goes to `shared/components/common`. Config-driven UI lives in `shared/constants`.
+- Server components by default; `"use client"` only on the smallest interactive leaf.
+
+### Performance
+- Small bundle, CSS animations over JS, no heavy blur/shadows, `React.memo` on list items.
+- Keep drag state local to the board. Max ~15 applications and ~10 events in mock data.
+
+### Design
+- Violet/indigo brand, deep indigo sidebar, rounded-2xl cards, oklch CSS variables, no hex in components, dark mode everywhere, mobile-first, accessible.
+- Status colors: Saved=gray, Applied=blue, Replied=violet, Interview=amber, Offer=green, Rejected=red.
+- Company avatar = colored circle with the first letter. Fictional company names only.
+- The mock user is a job seeker (e.g. "Aysel Quliyeva", role "Frontend developer"), not a designer.
+
+### Hard constraints
+- No Suspense, `loading.tsx`, `React.lazy`, `next/dynamic`, `useSearchParams`, `localStorage`/`sessionStorage`.
+- If `cacheComponents` in `next.config.ts` causes errors, REPORT it to the user instead of adding Suspense.
+- UI text in Azerbaijani; code, identifiers and comments in English.
+
+### Workflow
+- Ask the user before: installing packages, deleting/renaming files or folders, changing config files (`next.config.ts`, `tsconfig.json`, `package.json` scripts, eslint), changing folder structure or architecture, running `next build`/`next dev`/any command over ~60s, adding anything that conflicts with these rules, or choosing between two or more reasonable design options.
+- Do not ask for: creating/editing components, types, constants and mock data inside the existing structure; styling/layout changes; small bug or TypeScript fixes; running `npx tsc --noEmit`.
+- Safety on a slow machine: max ~5 files per sub-step batch, no bulk deletes or mass renames, no retrying long commands.

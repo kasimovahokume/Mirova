@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { LogIn } from "lucide-react";
 
-import { Button } from "@/shared/components/ui/button";
+import { LoginForm } from "@/features/auth";
 import { ROUTES } from "@/shared/constants/routes";
 
 export function LoginView() {
@@ -12,16 +11,11 @@ export function LoginView() {
         Hesabına daxil ol və müraciətlərini idarə et.
       </p>
 
-      <div className="mt-6 rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
-        Daxil olma forması növbəti addımda hazırlanır.
-      </div>
+      <LoginForm />
 
-      <Button asChild size="lg" className="mt-5 w-full">
-        <Link href={ROUTES.board}>
-          <LogIn aria-hidden="true" />
-          Demo lövhəyə keç
-        </Link>
-      </Button>
+      <p className="mt-4 text-center text-xs text-muted-foreground">
+        Demo rejim: istənilən e-poçt və 6+ simvollu şifrə ilə daxil ola bilərsən.
+      </p>
 
       <p className="mt-4 text-center text-sm text-muted-foreground">
         Hesabın yoxdur?{" "}

@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import { toast } from "sonner";
 
 import { LetterAvatar } from "@/shared/components/common/LetterAvatar";
 import { Logo } from "@/shared/components/common/Logo";
@@ -19,11 +18,6 @@ export function SidebarContent({ onNavigate }: SidebarContentProps) {
   const { weeklyGoal, weeklyProgress } = CURRENT_USER;
   const goalPercent = Math.min(100, Math.round((weeklyProgress / weeklyGoal) * 100));
 
-  function handleNewApplication() {
-    toast("Yeni müraciət forması tezliklə əlavə olunacaq");
-    onNavigate?.();
-  }
-
   return (
     <div className="flex h-full flex-col gap-6 overflow-y-auto px-3 py-5">
       <Link
@@ -35,13 +29,11 @@ export function SidebarContent({ onNavigate }: SidebarContentProps) {
         <Logo tone="inverse" />
       </Link>
 
-      <Button
-        variant="default"
-        className="mx-1 shadow-sm"
-        onClick={handleNewApplication}
-      >
-        <Plus aria-hidden="true" />
-        Yeni müraciət
+      <Button asChild variant="default" className="mx-1 shadow-sm">
+        <Link href={ROUTES.board} onClick={onNavigate}>
+          <Plus aria-hidden="true" />
+          Yeni müraciət
+        </Link>
       </Button>
 
       <SidebarNav onNavigate={onNavigate} />

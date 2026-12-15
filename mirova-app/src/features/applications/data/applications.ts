@@ -5,7 +5,8 @@ export const MOCK_APPLICATIONS: Application[] = [
   {
     id: "app-01",
     company: "Lumenor",
-    role: "Məhsul dizayneri",
+    role: "Frontend tərtibatçı",
+    tags: ["React", "Next.js", "TypeScript"],
     location: "Bakı, Azərbaycan",
     workMode: "hybrid",
     employmentType: "full-time",
@@ -15,13 +16,14 @@ export const MOCK_APPLICATIONS: Application[] = [
     appliedAt: "2026-11-18",
     updatedAt: "2026-12-12",
     matchScore: 92,
-    notes: "Portfolio təqdimatı üçün 3 keys hazırlanmalıdır.",
+    notes: "Texniki müsahibə üçün layihə nümunələri hazırlanmalıdır.",
     contacts: [
       {
         id: "c-01",
         name: "Nərmin Əliyeva",
         role: "Talent Partner",
         email: "nermin@lumenor.io",
+        linkedin: "linkedin.com/in/nermin-aliyeva",
       },
     ],
     timeline: [
@@ -47,6 +49,7 @@ export const MOCK_APPLICATIONS: Application[] = [
     id: "app-02",
     company: "Nordvia",
     role: "Frontend mühəndisi",
+    tags: ["React", "TypeScript", "Uzaqdan"],
     location: "Uzaqdan",
     workMode: "remote",
     employmentType: "full-time",
@@ -62,7 +65,8 @@ export const MOCK_APPLICATIONS: Application[] = [
   {
     id: "app-03",
     company: "Kobalt Studio",
-    role: "UI/UX dizayneri",
+    role: "React tərtibatçısı",
+    tags: ["React", "Tailwind CSS"],
     location: "Bakı, Azərbaycan",
     workMode: "onsite",
     employmentType: "full-time",
@@ -77,7 +81,7 @@ export const MOCK_APPLICATIONS: Application[] = [
       {
         id: "c-03",
         name: "Rəşad Məmmədov",
-        role: "Dizayn rəhbəri",
+        role: "Frontend rəhbəri",
         email: "rashad@kobalt.studio",
       },
     ],
@@ -94,7 +98,8 @@ export const MOCK_APPLICATIONS: Application[] = [
   {
     id: "app-04",
     company: "Mirvari Labs",
-    role: "Data analitiki",
+    role: "Frontend tərtibatçı",
+    tags: ["Next.js", "TypeScript"],
     location: "Bakı, Azərbaycan",
     workMode: "hybrid",
     employmentType: "full-time",
@@ -109,7 +114,8 @@ export const MOCK_APPLICATIONS: Application[] = [
   {
     id: "app-05",
     company: "Orbitpay",
-    role: "Backend mühəndisi",
+    role: "Full-stack tərtibatçı",
+    tags: ["Node.js", "React", "SQL"],
     location: "Uzaqdan",
     workMode: "remote",
     employmentType: "full-time",
@@ -125,7 +131,8 @@ export const MOCK_APPLICATIONS: Application[] = [
   {
     id: "app-06",
     company: "Vela Health",
-    role: "Məhsul meneceri",
+    role: "Frontend tərtibatçı",
+    tags: ["React", "Testing"],
     location: "Bakı, Azərbaycan",
     workMode: "hybrid",
     employmentType: "full-time",
@@ -135,12 +142,12 @@ export const MOCK_APPLICATIONS: Application[] = [
     appliedAt: "2026-11-27",
     updatedAt: "2026-12-11",
     matchScore: 90,
-    notes: "Portfolio təqdimatı 15 dəqiqə olacaq.",
+    notes: "Texniki təqdimat 15 dəqiqə olacaq.",
     contacts: [
       {
         id: "c-06",
         name: "Emin Həsənov",
-        role: "Məhsul direktoru",
+        role: "Texniki direktor",
         email: "emin@velahealth.az",
       },
     ],
@@ -166,7 +173,8 @@ export const MOCK_APPLICATIONS: Application[] = [
   {
     id: "app-07",
     company: "Səhra Analytics",
-    role: "Biznes analitiki",
+    role: "TypeScript tərtibatçısı",
+    tags: ["TypeScript", "Next.js"],
     location: "Gəncə, Azərbaycan",
     workMode: "onsite",
     employmentType: "full-time",
@@ -186,7 +194,8 @@ export const MOCK_APPLICATIONS: Application[] = [
   {
     id: "app-08",
     company: "Aylin Tech",
-    role: "Mobil tərtibatçı",
+    role: "React Native tərtibatçısı",
+    tags: ["React Native", "TypeScript"],
     location: "Bakı, Azərbaycan",
     workMode: "hybrid",
     employmentType: "contract",
@@ -202,7 +211,8 @@ export const MOCK_APPLICATIONS: Application[] = [
   {
     id: "app-09",
     company: "Kanyon Digital",
-    role: "Kontent meneceri",
+    role: "UI tərtibatçısı",
+    tags: ["HTML & CSS", "Tailwind CSS"],
     location: "Uzaqdan",
     workMode: "remote",
     employmentType: "part-time",
@@ -218,7 +228,8 @@ export const MOCK_APPLICATIONS: Application[] = [
   {
     id: "app-10",
     company: "Fintra",
-    role: "DevOps mühəndisi",
+    role: "Lead frontend tərtibatçı",
+    tags: ["React", "Next.js", "Arxitektura"],
     location: "Uzaqdan",
     workMode: "remote",
     employmentType: "full-time",
@@ -233,7 +244,7 @@ export const MOCK_APPLICATIONS: Application[] = [
       {
         id: "c-10",
         name: "Leyla Rzayeva",
-        role: "İnzibatçılıq üzrə direktor",
+        role: "Texniki direktor",
         email: "leyla@fintra.dev",
       },
     ],
@@ -253,7 +264,8 @@ export const MOCK_APPLICATIONS: Application[] = [
   {
     id: "app-11",
     company: "Bulvar Media",
-    role: "Marketinq mütəxəssisi",
+    role: "Frontend tərtibatçı",
+    tags: ["JavaScript", "HTML & CSS"],
     location: "Bakı, Azərbaycan",
     workMode: "onsite",
     employmentType: "full-time",
@@ -272,7 +284,8 @@ export const MOCK_APPLICATIONS: Application[] = [
   {
     id: "app-12",
     company: "Halcyon Systems",
-    role: "Layihə meneceri",
+    role: "Frontend tərtibatçı",
+    tags: ["React", "Git"],
     location: "Sumqayıt, Azərbaycan",
     workMode: "hybrid",
     employmentType: "full-time",
@@ -286,7 +299,7 @@ export const MOCK_APPLICATIONS: Application[] = [
       {
         id: "c-12",
         name: "Tural Babayev",
-        role: "Əməliyyat meneceri",
+        role: "Texniki rəhbər",
         email: "tural@halcyon.systems",
       },
     ],

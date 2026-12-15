@@ -1,7 +1,6 @@
 import Link from "next/link";
-import { UserPlus } from "lucide-react";
 
-import { Button } from "@/shared/components/ui/button";
+import { RegisterForm } from "@/features/auth";
 import { ROUTES } from "@/shared/constants/routes";
 
 export function RegisterView() {
@@ -12,16 +11,7 @@ export function RegisterView() {
         Bir neçə addımda iş axtarışını izləməyə başla.
       </p>
 
-      <div className="mt-6 rounded-xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted-foreground">
-        Qeydiyyat forması növbəti addımda hazırlanır.
-      </div>
-
-      <Button asChild size="lg" className="mt-5 w-full">
-        <Link href={ROUTES.onboarding}>
-          <UserPlus aria-hidden="true" />
-          Onboardingə keç
-        </Link>
-      </Button>
+      <RegisterForm />
 
       <p className="mt-4 text-center text-sm text-muted-foreground">
         Hesabın var?{" "}
@@ -30,6 +20,15 @@ export function RegisterView() {
           className="rounded font-medium text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
         >
           Daxil ol
+        </Link>
+      </p>
+
+      <p className="mt-2 text-center text-xs text-muted-foreground">
+        <Link
+          href={ROUTES.onboarding}
+          className="rounded underline-offset-4 hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+        >
+          Onboarding addımlarına bax
         </Link>
       </p>
     </div>

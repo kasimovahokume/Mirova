@@ -1,23 +1,23 @@
 "use client";
 
 import { Plus } from "lucide-react";
-import { toast } from "sonner";
 
 import { Button } from "@/shared/components/ui/button";
 
 interface NewApplicationButtonProps {
   size?: "sm" | "default";
   className?: string;
+  onClick?: () => void;
 }
 
-/** Placeholder trigger — the real dialog arrives in step 4. */
-export function NewApplicationButton({ size = "sm", className }: NewApplicationButtonProps) {
+/** "Yeni müraciət" trigger — BoardScreen wires onClick to open the dialog. */
+export function NewApplicationButton({
+  size = "sm",
+  className,
+  onClick,
+}: NewApplicationButtonProps) {
   return (
-    <Button
-      size={size}
-      className={className}
-      onClick={() => toast("Yeni müraciət forması tezliklə əlavə olunacaq")}
-    >
+    <Button size={size} className={className} onClick={onClick}>
       <Plus aria-hidden="true" />
       Yeni müraciət
     </Button>

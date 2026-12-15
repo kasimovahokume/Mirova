@@ -1,8 +1,6 @@
-import { CalendarDays } from "lucide-react";
-
-import { EmptyState } from "@/shared/components/common/EmptyState";
 import { PageHeader } from "@/shared/components/common/PageHeader";
-import { SectionCard } from "@/shared/components/common/SectionCard";
+import { MOCK_EVENTS } from "@/features/calendar/data/events";
+import { CalendarScreen } from "@/features/calendar/components/CalendarScreen";
 
 export function CalendarView() {
   return (
@@ -12,14 +10,7 @@ export function CalendarView() {
         title="Təqvim"
         description="Müsahibələr, son tarixlər və follow-up-lar bir təqvimdə."
       />
-
-      <SectionCard>
-        <EmptyState
-          icon={CalendarDays}
-          title="Təqvim hazırlanır"
-          description="Aylıq görünüş və gündəlik siyahı 5-ci addımda əlavə olunacaq."
-        />
-      </SectionCard>
+      <CalendarScreen events={MOCK_EVENTS} />
     </div>
   );
 }

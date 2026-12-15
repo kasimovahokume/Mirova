@@ -1,13 +1,15 @@
+import type { EmploymentType, InterviewFormat, WorkMode } from "@/shared/types/application";
 import type { PipelineStatusId, SourceId } from "@/shared/types/pipeline";
 
-export type WorkMode = "remote" | "hybrid" | "onsite";
-export type EmploymentType = "full-time" | "part-time" | "contract" | "internship";
+export type { EmploymentType, InterviewFormat, WorkMode } from "@/shared/types/application";
 
 export interface ApplicationContact {
   id: string;
   name: string;
   role: string;
   email: string;
+  /** Optional public profile text, e.g. "linkedin.com/in/...". */
+  linkedin?: string;
 }
 
 export interface TimelineEntry {
@@ -24,7 +26,7 @@ export interface InterviewInfo {
   /** ISO date (yyyy-MM-dd). */
   date: string;
   time: string;
-  format: "online" | "onsite" | "phone";
+  format: InterviewFormat;
   location?: string;
 }
 
@@ -42,9 +44,15 @@ export interface Application {
   appliedAt: string;
   /** ISO date (yyyy-MM-dd). */
   updatedAt: string;
+  /** Free-form tags used by the board search (tech stack, work mode, ...). */
+  tags?: string[];
   /** Fake AI match score, 0–100. */
   matchScore?: number;
   notes?: string;
+  /** Optional vacancy URL entered in the manual form. */
+  jobLink?: string;
+  /** Pasted vacancy text kept when the posting was parsed by the fake AI helper. */
+  jobDescription?: string;
   contacts: ApplicationContact[];
   timeline: TimelineEntry[];
   interview?: InterviewInfo;
@@ -53,5 +61,20 @@ export interface Application {
 export interface ApplicationFilters {
   query: string;
   status: PipelineStatusId | "all";
-  workMode: WorkMode | "all";
+  source: SourceId | "all";
+}
+
+/** Raw values of the "Yeni müraciət" form (all inputs are strings). */
+export interface ApplicationFormValues {
+  company: string;
+  role: string;
+  jobLink: string;
+  salaryMin: string;
+  salaryMax: string;
+  source: SourceId;
+  workMode: WorkMode;
+  notes: string;
+  /** Set only when the form was prefilled by the fake AI analysis. */
+  matchScore?: number;
+  jobDescription?: string;
 }
